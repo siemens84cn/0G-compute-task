@@ -139,6 +139,26 @@ export default function ChatTab({
     );
   }
 
+  const apiUrl = 'https://fapi.binance.com/fapi/v2/ticker/price?symbol=0GUSDT';
+  const [price, setPrice] = useState("");
+  const [time, setTime] = useState("");
+  const [symbol, setSymbol] = useState("0GUSDT");
+
+  // 获取0GUSDT价格
+  const fetchPrice = async () => {
+    try {
+      const response = await fetch(apiUrl);
+      const data = await response.json();
+      setPrice(data.price);
+      setTime(data.time);
+      setSymbol(data.symbol);
+      setInputMessage(`当前`+`${data.symbol}`+`价格为: ${data.price},请给出交易建议`);
+    } catch (error) {
+      setMessage("获取价格失败");
+      console.error("获取价格失败:", error);
+    }
+  };
+
   return (
     <div>
       <h2>AI 聊天</h2>
@@ -179,6 +199,27 @@ export default function ChatTab({
             </div>
           ))
         )}
+      </div>
+
+      <div className="flex items-center mb-3">
+        <div
+          className="flex-1 px-3 py-2 border border-gray-300 rounded-md text-sm"
+        >
+          {apiUrl}
+        </div>
+        <button
+          onClick={fetchPrice}
+          className="ml-3 px-4 py-2 bg-blue-500 rounded-md hover:bg-blue-600 transition-colors"
+        >
+          获取价格
+        </button>
+        <div
+          className="flex space-x-4 text-s items-center"
+        >
+          <span>价格: {price}</span>
+          <span>时间: {time}</span>
+          <span>符号: {symbol}</span>
+        </div>
       </div>
 
       <div style={{ display: "flex" }}>
